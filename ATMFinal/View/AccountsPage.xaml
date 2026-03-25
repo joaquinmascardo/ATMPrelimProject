@@ -1,0 +1,106 @@
+﻿<Window x:Class="ATMFinal.View.AccountsPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ATMFinal.View"
+        mc:Ignorable="d"
+         Title="Accounts" Height="500" Width="400"
+        Background="#0F172A">
+      
+   
+        <Grid Margin="20">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 🏦 HEADER -->
+            <TextBlock Text="ATM ACCOUNTS"
+                   FontSize="26"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   HorizontalAlignment="Center"/>
+
+            <!-- ➕ ADD / DELETE SECTION -->
+            <Border Grid.Row="1"
+                Background="#1E293B"
+                CornerRadius="15"
+                Padding="15"
+                Margin="0,20">
+
+                <StackPanel>
+
+                    <TextBlock Text="Manage Accounts"
+                           Foreground="Gray"
+                           Margin="0,0,0,10"/>
+
+                    <TextBox Text="{Binding NewAccountName}"
+                         Height="35"
+                         Margin="0,5"
+                         Background="#334155"
+                         Foreground="White"
+                         BorderThickness="0"
+                         Padding="10"/>
+
+                    <UniformGrid Columns="2" Margin="0,10">
+
+                        <Button Content="Add"
+                            Command="{Binding AddAccountCommand}"
+                            Margin="5"
+                            Height="40"
+                            Background="#22C55E"
+                            Foreground="White"/>
+
+                        <Button Content="Delete"
+                            Command="{Binding DeleteAccountCommand}"
+                            Margin="5"
+                            Height="40"
+                            Background="#EF4444"
+                            Foreground="White"/>
+
+                    </UniformGrid>
+
+                </StackPanel>
+            </Border>
+
+            <!-- 📋 ACCOUNT LIST -->
+            <ListBox Grid.Row="2"
+                 ItemsSource="{Binding Accounts}"
+                 SelectedItem="{Binding SelectedAccount}"
+                 Background="Transparent"
+                 BorderThickness="0">
+
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+
+                        <!-- 💳 CARD STYLE -->
+                        <Border Background="#1E293B"
+                            CornerRadius="12"
+                            Padding="15"
+                            Margin="0,5">
+
+                            <StackPanel>
+
+                                <TextBlock Text="{Binding AccountName}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="White"/>
+
+                                <TextBlock Text="{Binding Balance, StringFormat='₱{0:F2}'}"
+                                       FontSize="14"
+                                       Foreground="#38BDF8"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+
+            </ListBox>
+
+        </Grid>
+</Window>

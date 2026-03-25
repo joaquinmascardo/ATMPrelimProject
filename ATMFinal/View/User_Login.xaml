@@ -1,0 +1,80 @@
+﻿<Window x:Class="ATMFinal.View.User_Login"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ATMFinal.View"
+        mc:Ignorable="d"
+        Title="ATM Login" Height="500" Width="400"
+        Background="#0F172A">
+
+    <Grid>
+
+        <Border Background="#1E293B"
+                CornerRadius="20"
+                Padding="25"
+                Margin="30"
+                VerticalAlignment="Center">
+
+            <StackPanel>
+
+                <!-- 🏦 TITLE -->
+                <TextBlock Text="ATM SYSTEM"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Enter your credentials"
+                           FontSize="14"
+                           Foreground="Gray"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"/>
+
+                <!-- 👤 USERNAME -->
+                <TextBlock Text="Username"
+                           Foreground="Gray"/>
+
+                <TextBox Text="{Binding CurrentUser.Username}"
+                         Height="40"
+                         Margin="0,5,0,15"
+                         Background="#334155"
+                         Foreground="White"
+                         BorderThickness="0"
+                         Padding="10"/>
+
+                <!-- 🔒 PASSWORD -->
+                <TextBlock Text="PIN / Password"
+                           Foreground="Gray"/>
+
+                <PasswordBox x:Name="PasswordBox"
+                             Height="40"
+                             Margin="0,5,0,20"
+                             Background="#334155"
+                             Foreground="White"
+                             BorderThickness="0"
+                             Padding="10"/>
+
+                <!-- 🔘 LOGIN BUTTON -->
+                <Button Content="ACCESS ACCOUNT"
+                        Command="{Binding LoginCommand}"
+                        CommandParameter="{Binding ElementName=PasswordBox}"
+                        Height="45"
+                        Background="#38BDF8"
+                        Foreground="Black"
+                        FontWeight="Bold"
+                        Margin="0,10"/>
+
+                <!-- ⚠️ STATUS MESSAGE -->
+                <TextBlock Text="{Binding CurrentUser.StatusMessage}"
+                           Foreground="#EF4444"
+                           FontSize="12"
+                           HorizontalAlignment="Center"
+                           Margin="0,10"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+</Window>

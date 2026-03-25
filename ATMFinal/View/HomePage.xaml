@@ -1,0 +1,122 @@
+﻿<Window x:Class="ATMFinal.View.HomePage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ATM Dashboard" Height="550" Width="400"
+        Background="#0F172A">
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 🏦 HEADER -->
+        <TextBlock Text="ATM MACHINE"
+                   FontSize="26"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   HorizontalAlignment="Center"/>
+
+        <!-- 💳 BALANCE CARD -->
+        <Border Grid.Row="1"
+                Background="#1E293B"
+                CornerRadius="15"
+                Padding="15"
+                Margin="0,20">
+
+            <StackPanel>
+                <TextBlock Text="Current Balance"
+                           Foreground="Gray"/>
+
+                <TextBlock Text="{Binding Account.Balance, StringFormat='₱{0:F2}'}"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="#38BDF8"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 💰 INPUT + ACTIONS -->
+        <Border Grid.Row="2"
+                Background="#1E293B"
+                CornerRadius="15"
+                Padding="15"
+                Margin="0,10">
+
+            <StackPanel>
+
+                <TextBlock Text="Enter Amount"
+                           Foreground="Gray"/>
+
+                <TextBox Text="{Binding Amount}"
+                         Height="40"
+                         Margin="0,10"
+                         Background="#334155"
+                         Foreground="White"
+                         BorderThickness="0"
+                         Padding="10"/>
+
+                <UniformGrid Columns="2">
+
+                    <Button Content="Deposit"
+                            Command="{Binding DepositCommand}"
+                            Margin="5"
+                            Height="50"
+                            Background="#22C55E"
+                            Foreground="White"/>
+
+                    <Button Content="Withdraw"
+                            Command="{Binding WithdrawCommand}"
+                            Margin="5"
+                            Height="50"
+                            Background="#EF4444"
+                            Foreground="White"/>
+
+                </UniformGrid>
+
+                <!-- MESSAGE -->
+                <TextBlock Text="{Binding Message}"
+                           Foreground="#38BDF8"
+                           Margin="0,10"
+                           TextAlignment="Center"/>
+
+            </StackPanel>
+        </Border>
+
+        <!-- 🔗 NAVIGATION + HISTORY -->
+        <StackPanel Grid.Row="3">
+
+            <UniformGrid Columns="2" Margin="0,10">
+
+                <Button Content="Accounts"
+                        Command="{Binding OpenAccountsCommand}"
+                        Margin="5"
+                        Height="45"
+                        Background="#3B82F6"
+                        Foreground="White"/>
+
+                <Button Content="Support"
+                        Command="{Binding OpenTransactionCommand}"
+                        Margin="5"
+                        Height="45"
+                        Background="#6366F1"
+                        Foreground="White"/>
+
+            </UniformGrid>
+
+            <TextBlock Text="Transaction History"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       Margin="0,10"/>
+
+            <ListBox ItemsSource="{Binding Transactions}"
+                     Height="120"
+                     Background="#1E293B"
+                     Foreground="White"/>
+
+        </StackPanel>
+
+    </Grid>
+</Window>
